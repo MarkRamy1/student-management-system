@@ -73,33 +73,37 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     "score" => $score
     ];
     $_SESSION["students"][] = $student;
-    echo "Student registered successfully";
+    echo "<p style='color:green'>Student registered successfully</p><br><br>";
     }
     else{
-        foreach($errors as $error){
-            echo $error . "<br>";
+        foreach($errors as $key => $error){
+            echo "<p style='color:red'>".$error . "</p>";
         }
+        echo "<br><br>";
     }   
 }
 ?>
 
 <form action="register.php" method="post">
-<input type="text" name="student_name" id="" placeholder="Enter your name">
-<input type="email" name="email" id="" placeholder="Enter your email">
-<input type="number" name="age" id="" placeholder="Enter your age">
-<input type="radio" name="gender" id="" value="Male">Male
-<input type="radio" name="gender" id="" value="Female">Female
-<input type="radio" name="gender" id="" value="Other">Other
-<select name="grade" id="">
-    <option value="">Select your grade</option>
-    <option value="A">A</option>
-    <option value="B">B</option>
-    <option value="C">C</option>
-    <option value="D">D</option>
-    <option value="F">F</option>
-</select>
-<input type="text" name="phone_number" id="" placeholder="Enter your phone number">
-<input type="number" name="score" id="" placeholder="Enter your score" min="0" max="100" value="0">
-<button type="submit">Submit</button>
+    <input type="text" name="student_name" id="" placeholder="Enter your name" required>
+    <input type="email" name="email" id="" placeholder="Enter your email" required>
+    <input type="number" name="age" id="" placeholder="Enter your age" required>
+    <div class="radio-group">
+        <label><input type="radio" name="gender" value="Male" required> Male</label>
+        <label><input type="radio" name="gender" value="Female" required> Female</label>
+        <label><input type="radio" name="gender" value="Other" required> Other</label>
+    </div>
+
+    <select name="grade" id="" required>
+        <option value="">Select your grade</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="F">F</option>
+    </select>
+    <input type="text" name="phone_number" id="" placeholder="Enter your phone number" required>
+    <input type="number" name="score" id="" placeholder="Enter your score" min="0" max="100" required>
+    <button type="submit">Submit</button>
 </form>
 <?php require_once 'includes/footer.php'; ?>
