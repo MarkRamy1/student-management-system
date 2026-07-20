@@ -1,7 +1,74 @@
 <?php require_once 'includes/header.php'; ?>
+<?php
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+$errors = [];
+
+$student_name = isset($_POST["student_name"])?$_POST["student_name"]:"";
+$email = isset($_POST["email"])?$_POST["email"]:"";
+$age = isset($_POST["age"])?$_POST["age"]:"";
+$gender = isset($_POST["gender"])?$_POST["gender"]:"";
+$grade = isset($_POST["grade"])?$_POST["grade"]:"";
+$phone_number = isset($_POST["phone_number"])?$_POST["phone_number"]:"";
+$score = isset($_POST["score"])?$_POST["score"]:"";
+
+$student_name = htmlspecialchars($student_name);
+
+if(filter_var($email, FILTER_VALIDATE_EMAIL))
+{
+    $email = htmlspecialchars($email);
+
+}
+else{
+    $email = "Invalid email";
+}
+if(filter_var($age, FILTER_VALIDATE_INT))
+{
+    $age = htmlspecialchars($age);
+
+}
+else{
+    $age = "Invalid age";
+}
+$valid_grades = ["A", "B", "C", "D", "F"];
+if (in_array($grade, $valid_grades)){
+    $grade = htmlspecialchars($grade);
+}
+else{
+    $grade = "Invalid grade";
+}
+if (filter_var($phone_number, FILTER_VALIDATE_INT)){
+    $phone_number = htmlspecialchars($phone_number);
+}
+else{
+    $phone_number = "Invalid phone number";
+}
+if (filter_var($score, FILTER_VALIDATE_INT)){
+    if($score > 100 || $score < 0){
+        $score = "Invalid score";
+    }
+    else{
+        $score = htmlspecialchars($score);
+    }
+}
+else{
+    $score = "Invalid score";
+}
+$student = [
+    "id" => uniqid(),
+    "name" => $student_name,
+    "email" => $email,
+    "age" => $age,
+    "gender" => $gender,
+    "grade" => $grade,
+    "phone_number" => $phone_number,
+    "score" => $score
+];
+$_SESSION["students"][] = $student;
+}
+?>
 
 <form action="register.php" method="post">
-<input type="text" name="name" id="" placeholder="Enter your name">
+<input type="text" name="student_name" id="" placeholder="Enter your name">
 <input type="email" name="email" id="" placeholder="Enter your email">
 <input type="number" name="age" id="" placeholder="Enter your age">
 <input type="radio" name="gender" id="" value="Male">Male
@@ -19,5 +86,4 @@
 <input type="number" name="score" id="" placeholder="Enter your score" min="0" max="100" value="0">
 <button type="submit">Submit</button>
 </form>
-<?php?>
 <?php require_once 'includes/footer.php'; ?>
