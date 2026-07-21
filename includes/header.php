@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 if (!isset($_SESSION["students"])) {
     $_SESSION["students"] = [];
 }
@@ -13,4 +15,17 @@ if (!isset($_SESSION["students"])) {
     <link rel="stylesheet" href="assets/CSS/style.css">
 </head>
 <body>
-    <h1>Student Management System Header</h1>
+    
+    <!-- Unified Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">MS Solutions HR</div>
+        <ul class="nav-links">
+            <li><a href="index.php">Home</a></li>
+            <li><a href="register.php">Register</a></li>
+            <li><a href="students.php">Students</a></li>
+            <li><a href="dashboard.php">Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <!-- This wrapper holds the page content and pushes the footer down -->
+    <div class="main-content">

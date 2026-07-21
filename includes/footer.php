@@ -1,4 +1,9 @@
+    </div> <!-- End of main-content -->
+    
+    <!-- Unified Footer -->
+    <footer class="footer">
+        <p>&copy; <?= date("Y"); ?> Microsoft Solutions HR Department. All rights reserved.</p>
+    </footer>
 
-     <h1>Student Management System Footer</h1>
 </body>
 </html>

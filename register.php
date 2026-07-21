@@ -10,6 +10,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
     $grade = isset($_POST["grade"])?$_POST["grade"]:"";
     $phone_number = isset($_POST["phone_number"])?$_POST["phone_number"]:"";
     $score = isset($_POST["score"])?$_POST["score"]:"";
+    
     if (strlen($student_name) >= 3){
         $student_name = htmlspecialchars($student_name);
     }
